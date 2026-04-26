@@ -48,7 +48,7 @@ plt.rcParams.update({
     "axes.labelsize":   11,
 })
 
-OUTPUT_DIR = Path("output_figures")
+OUTPUT_DIR = Path("output_charts")
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 def save(fig, name):
@@ -535,7 +535,7 @@ seg_stats = df_risk.groupby("risk_tier").agg(
 ).round(2)
 print(f"\n  Risk Tier Summary:\n{seg_stats.to_string()}")
 
-# Top 20% high-risk
+# Top 20% high
 threshold_20pct = np.percentile(churn_proba, 80)
 top20_mask = churn_proba >= threshold_20pct
 n_top20_actual_churn = df_risk[top20_mask]["churn"].sum()
